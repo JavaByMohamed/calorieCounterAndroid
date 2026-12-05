@@ -1140,6 +1140,22 @@ async function refreshTracker() {
 trackerDate.addEventListener("change", refreshTracker);
 
 if (quickEntryForm) {
+  import("./barcodeScanner.js").then(({ attachBarcodeButtons }) => {
+    attachBarcodeButtons((product) => {
+      // Scanner already saved new products to the ingredient database
+      const input = prompt(`Amount of "${product.name}" eaten (grams)?`, "100");
+      const grams = parseFloat(input);
+      if (!grams || grams <= 0) return;
+      const f = grams / 100;
+      const set = (id, v) => { document.getElementById(id).value = +(v * f).toFixed(1); };
+      document.getElementById("quickEntryName").value = `${product.name} (${grams}g)`;
+      set("quickEntryCalories", product.calories);
+      set("quickEntryProtein", product.protein);
+      set("quickEntryFat", product.fat);
+      set("quickEntryCarbs", product.carbs);
+      set("quickEntryFiber", product.fiber || 0);
+    });
+  });
   quickEntryForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const username = getActiveUsername();
