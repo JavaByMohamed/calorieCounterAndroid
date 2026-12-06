@@ -9,7 +9,7 @@
     manifestUrl: "",
 
     // Keep this in sync with android/app/build.gradle versionName.
-    currentVersion: "1.10",
+    currentVersion: "1.11",
 
     autoCheckOnLaunch: true,
     autoCheckIntervalHours: 12,
